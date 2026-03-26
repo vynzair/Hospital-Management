@@ -58,7 +58,7 @@ Tablet       : {entries["Name Of Tablet"].get()}
 Dose         : {entries["Dose"].get()}
 Quantity     : {entries["No Of Tablets"].get()}
 
-Issue Date   : {entries["Issue Date"].get()}
+Issue Date   : {entries["Issue Date "].get()}
 Expiry Date  : {entries["Exp Date"].get()}
 
 Medication   : {entries["Medication"].get()}
@@ -252,7 +252,7 @@ def logout(win):
 # ---------------- LOGIN UI ---------------- #
 
 root = tk.Tk()
-root.geometry("400x350")
+root.geometry("600x500")
 root.title("Login")
 
 frame = tk.Frame(root)
@@ -263,11 +263,16 @@ tk.Label(frame, text="Hospital Login", font=("Arial", 16, "bold")).pack(pady=10)
 role_var = tk.StringVar(value="Patient")
 tk.OptionMenu(frame, role_var, "Patient", "Staff").pack()
 
-user = tk.Entry(frame)
-user.pack()
+input_frame = tk.Frame(frame)
+input_frame.pack(pady=10)
 
-pwd = tk.Entry(frame, show="*")
-pwd.pack()
+tk.Label(input_frame, text="User Id:").grid(row=0, column=0, padx=5, pady=5, sticky="e")
+user = tk.Entry(input_frame)
+user.grid(row=0, column=1, pady=5)
+
+tk.Label(input_frame, text="Password:").grid(row=1, column=0, padx=5, pady=5, sticky="e")
+pwd = tk.Entry(input_frame, show="*")
+pwd.grid(row=1, column=1, pady=5)
 
 tk.Button(frame, text="Login", command=login).pack(pady=10)
 tk.Button(frame, text="Register", command=register).pack()
